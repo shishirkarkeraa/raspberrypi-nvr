@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Stats | {{ app_name }}{% endblock %}
+
+{% block content %}
+<header>
+    <div class="logo-container">
+        <svg class="logo-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path>
+        </svg>
+        <h1>System Capacity & Stats</h1>
+    </div>
+
+    <div class="nav-actions">
+        <a href="{{ url_for('index') }}" class="btn btn-secondary" title="Dashboard">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width: 18px; height: 18px;">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10h14V10"></path>
+            </svg>
+            <span>Dashboard</span>
+        </a>
+        <a href="{{ url_for('logout') }}" class="btn btn-secondary btn-icon" title="Logout">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width: 20px; height: 20px;">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+            </svg>
+        </a>
+    </div>
+</header>
+
+<main class="container">
+    <section class="card">
+        <div class="card-header">
+            <h2 class="card-title">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path>
+                </svg>
+                Storage
+            </h2>
+        </div>
+
+        <div class="stats-list">
+            <div class="stat-item">
+                <div class="stat-label-row">
+                    <span class="stat-title">NVR Storage (Limit: <span id="max-storage-label">50</span> GB)</span>
+                    <span class="stat-value" id="storage-percentage-text">0.0%</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-bar" id="storage-progress"></div>
+                </div>
+                <div class="stat-label-row" style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">
+                    <span>Used: <span id="used-storage-label">0.00</span> GB</span>
+                    <span>Available: <span id="avail-storage-label">50.00</span> GB</span>
+                </div>
+            </div>
+
+            <div class="stat-summary-grid">
+                <div class="summary-tile">
+                    <div class="summary-num" id="recording-count-val">0</div>
+                    <div class="summary-desc">Clips Saved</div>
+                </div>
+                <div class="summary-tile">
+                    <div class="summary-num" id="timelapse-count-val">0</div>
+                    <div class="summary-desc">Time Frames</div>
+                </div>
+                <div class="summary-tile">
+                    <div class="summary-num" id="motion-count-val">0</div>
+                    <div class="summary-desc">Motion Events</div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/stats.js') }}" nonce="{{ g.nonce }}"></script>
+{% endblock %}

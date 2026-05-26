@@ -1,0 +1,8 @@
+{
+  "app_name": "My Home CCTV",
+  "watermark_text": "Front Door Camera",
+  "video_fps": 30,
+  "max_storage_gb": 50,
+  "password": "change-me",
+  "data_dir": "instance/data"
+}
